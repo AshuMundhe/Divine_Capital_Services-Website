@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Capital Services</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="/images/hero.jpg" alt="Divine Capital Services Logo">
+            <span>Divine Capital Services</span>
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Grow Your Wealth Smartly</h1>
+                <p>Your trusted partner in financial growth and investment success.</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Our Services</h2>
+            <div class="cards">
+                <a href="/investment" class="card">
+                    <h3>Investment Planning</h3>
+                    <p>Strategic planning to maximize your returns.</p>
+                </a>
+
+                <a href="/wealth" class="card">
+                    <h3>Wealth Management</h3>
+                    <p>Secure and grow your financial assets.</p>
+                </a>
+
+                <a href="/consulting" class="card">
+                    <h3>Financial Consulting</h3>
+                    <p>Expert advice for smarter decisions.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>We'd love to help you grow your wealth. Reach out to us anytime.</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><strong>Email:</strong><br> hardik@divinecapitalservices.co</p>
+                    <p><strong>Phone:</strong><br> +91 9167103137</p>
+                    <p><strong>Address:</strong><br>
+                        Office No. 1102, 11th Floor<br>
+                        One 45 Business Bay, Ghatkopar East<br>
+                        Mumbai - 400075
+                    </p>
+                </div>
+
+                <form class="contact-form" method="POST" action="/contact">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+
+        if (urlParams.get('success') === 'true') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: 'Your details have been submitted successfully.',
+                confirmButtonColor: '#f5c518'
+            });
+            
+             // remove ?success=true from URL
+            window.history.replaceState({}, document.title, "/");
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Divine Capital Services. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
